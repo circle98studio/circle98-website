@@ -1,0 +1,257 @@
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --black: #000;
+  --white: #fff;
+  --silver: #b9c1cc;
+  --line: #47505c;
+  --blue: #0a84ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--black);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--white);
+  font-family: "Montserrat", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.3em;
+}
+
+a:hover {
+  color: var(--blue);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+/* Wordmark and wave */
+
+.brand {
+  position: relative;
+  padding-top: clamp(20px, 3.4vh, 36px);
+  text-align: center;
+}
+
+.wordmark {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: clamp(270px, 24vw, 372px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.wave {
+  height: clamp(130px, 13.75vw, 264px);
+  margin-top: clamp(-88px, -4.6vw, -44px);
+  background: url("../images/wave.svg") 56% 50% / max(100%, 940px) auto no-repeat;
+}
+
+/* Message */
+
+main {
+  width: min(100% - 48px, 948px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 0.95rem + 3.3vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h1 .line {
+  display: block;
+}
+
+h1 em {
+  color: var(--blue);
+  font-style: normal;
+}
+
+.intro {
+  margin-top: 16px;
+  color: var(--silver);
+  font-size: clamp(1rem, 0.9rem + 0.75vw, 1.5rem);
+  text-wrap: balance;
+}
+
+/* Products */
+
+.products {
+  margin-top: clamp(36px, 5vh, 56px);
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+
+.product {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 32px;
+  padding: 24px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.product-icon {
+  display: block;
+  border-radius: 18px;
+}
+
+.product-text {
+  padding-left: 32px;
+  border-left: 1px solid var(--line);
+}
+
+.product h3 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.product p {
+  max-width: 30em;
+  margin-top: 2px;
+  color: var(--silver);
+}
+
+.status {
+  padding: 7px 20px;
+  border: 1.5px solid var(--blue);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Footer */
+
+footer {
+  margin-top: auto;
+  padding: clamp(40px, 6vh, 64px) 24px 36px;
+  font-size: 0.9375rem;
+}
+
+footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 0;
+}
+
+footer li {
+  padding: 0 24px;
+}
+
+footer li + li {
+  border-left: 1px solid var(--line);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .product {
+    grid-template-columns: auto 1fr;
+    gap: 14px 18px;
+    padding: 24px 0;
+  }
+
+  .product-icon {
+    align-self: start;
+    width: 68px;
+    height: 68px;
+    border-radius: 15px;
+  }
+
+  .product-text {
+    padding-left: 18px;
+  }
+
+  .product h3 {
+    font-size: 1.375rem;
+  }
+
+  .product p {
+    font-size: 0.9375rem;
+  }
+
+  .status {
+    grid-column: 2;
+    justify-self: start;
+    margin-left: 19px;
+    padding: 5px 16px;
+    font-size: 0.875rem;
+  }
+
+  footer li {
+    padding: 0 16px;
+  }
+}
+
+/* One quiet entrance for the wave; none for people who prefer less motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .wave {
+    animation: wave-in 1.4s ease-out both;
+  }
+
+  @keyframes wave-in {
+    from {
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+      opacity: 1;
+      clip-path: inset(0);
+    }
+  }
+}
